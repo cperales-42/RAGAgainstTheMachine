@@ -7,6 +7,7 @@ DEFAULT_CORPUS_PATH: str = "data/raw"
 DEFAULT_PROCESSED_PATH: str = "data/processed"
 DEFAULT_MAX_CHUNK_SIZE: int = 2000
 DEFAULT_OVERLAP: int = 0
+DEFAULT_K: int = 10
 DEFAULT_K1: float = 1.5
 DEFAULT_B: float = 0.75
 DEFAULT_WEIGHT_BODY: float = 1.0
@@ -44,6 +45,7 @@ class IndexConfig(BaseModel):
 __all__ = [
     "DEFAULT_B",
     "DEFAULT_CORPUS_PATH",
+    "DEFAULT_K",
     "DEFAULT_K1",
     "DEFAULT_MAX_CHUNK_SIZE",
     "DEFAULT_OVERLAP",

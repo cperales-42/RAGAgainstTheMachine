@@ -235,7 +235,7 @@ def chunk_markdown(
     text: str,
     file_path: str,
     max_chunk_size: int,
-    overlap: int = 0,
+    overlap: int = 1,
 ) -> List[Chunk]:
     """Chunk Markdown/text into header sections with exact character offsets.
 

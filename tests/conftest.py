@@ -1,7 +1,13 @@
 """Shared pytest fixtures for the RAG test suite."""
 from pathlib import Path
+from typing import List, Tuple
 
 import pytest
+
+from src.config import IndexConfig
+from src.indexing import BM25Index, index_corpus, load_index
+from src.models import IndexedChunk
+from src.retrieval import Retriever
 
 
 @pytest.fixture
@@ -39,3 +45,36 @@ def tiny_project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     )
     monkeypatch.chdir(root)
     return root
+
+
+@pytest.fixture
+def tiny_index(
+    tiny_project: Path,
+) -> Tuple[BM25Index, List[IndexedChunk]]:
+    """Build the tiny corpus index and return it with its records.
+
+    Args:
+        tiny_project: Project root containing ``data/raw/tiny``.
+
+    Returns:
+        The built index and its chunk records.
+    """
+    index_corpus(IndexConfig(), show_progress=False)
+    index, chunks, _ = load_index("data/processed")
+    return index, chunks
+
+
+@pytest.fixture
+def tiny_retriever(
+    tiny_index: Tuple[BM25Index, List[IndexedChunk]],
+) -> Retriever:
+    """Wrap the tiny index in a Retriever.
+
+    Args:
+        tiny_index: Built index and its chunk records.
+
+    Returns:
+        A retriever over the tiny corpus.
+    """
+    index, chunks = tiny_index
+    return Retriever(index, chunks)
